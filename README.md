@@ -53,7 +53,7 @@ event-ease/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/event-ease.git
+git clone https://github.com/arshilkhann/Event-Ease.git
 ```
 
 ### 2. Navigate to the project
