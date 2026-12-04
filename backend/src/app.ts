@@ -40,6 +40,14 @@ export function createApp() {
     });
   });
 
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      message: 'Event Ease API is running',
+      health: '/api/v1/health',
+    });
+  });
+
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1', userRouter);
   app.use('/api/v1', workshopRouter);

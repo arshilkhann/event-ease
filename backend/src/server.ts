@@ -8,7 +8,7 @@ async function bootstrap() {
   await connectDatabase();
   const app = createApp();
 
-  const server = app.listen(env.PORT, () => {
+  const server = app.listen(env.PORT, '0.0.0.0', () => {
     logger.info(`Event Ease API listening on port ${env.PORT}`);
   });
 
