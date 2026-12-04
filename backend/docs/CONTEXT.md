@@ -1,0 +1,22 @@
+# Event Ease — Project Context
+
+- **Project Name**: Event Ease
+- **Purpose**: Workshop discovery, registration, capacity/waitlist management, team delegation, check-in, and attendance platform for colleges and organizations.
+- **Target Users**: Visitors, Students, External Participants, Event Organisers, Committee Members, Volunteers, Faculty Approvers, Platform Admins.
+- **Core Modules**:
+  - Platform domains (no `orgId`): Identity & Sessions, Institutions & Organizations, Entitlements/Plans, Platform Admin & Moderation, Support Tickets.
+  - Tenant-scoped domains (`orgId` required): Workshops, Registrations & Waitlist, Check-in & Attendance, Team & Roles, Faculty Approvals.
+  - Shared services: Notifications (Email + In-App), Reporting & CSV Export, Audit Logging, Analytics Events, Background Worker (Scheduler, Offer Expiry, Email Sender, Outbox Relay).
+- **Technology Stack**: Node.js (v24+), Express.js (Modular Monolith, REST `/api/v1`), MongoDB (Mongoose), Redis (optional/pluggable with in-memory fallback for local dev), Zod (validation), JWT/HTTP-only cookies + bcryptjs, Vitest/Supertest (testing).
+- **Backend Architecture**: Modular monolith with layered separation (`routes` -> `controllers` -> `services` -> `scoped repositories` -> `models`) plus a background worker process sharing the same codebase.
+- **Database**: MongoDB with `orgId` tenant isolation enforced at the repository layer (`ScopedRepository`).
+- **Authentication Strategy**: Email + password (bcrypt), 30-min JWT access token + 7-day refresh token delivered via HTTP-only, SameSite cookies; email verification (24h single-use token); password reset (30m single-use token); 5-failure 15-minute account lockout.
+- **Authorization Strategy**: Server-side RBAC + organization/workshop membership lookup + object-level ownership checks on every protected route.
+- **Important Integrations**: Transactional email service (with 3x retry / 30m window & console/SMTP adapter), Analytics event emitter, Error monitoring.
+- **Current Implementation Status**: Frontend (`workshop/zip`) implemented with in-memory state; Backend (`workshop/backend`) being initialized.
+- **Current Development Phase**: Phase 1 (MVP — P0 scope, plus P1 hooks aligned with frontend).
+- **Important Constraints**:
+  - Zero overbooking under concurrent requests (atomic seat allocation).
+  - Zero duplicate registrations per user/workshop.
+  - All timestamps stored in UTC; displayed in workshop local timezone.
+  - No payment processing, video streaming, or native mobile apps in MVP.
