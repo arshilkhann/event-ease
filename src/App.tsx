@@ -19,7 +19,37 @@ import { WorkshopDiscoveryScreen } from './screens/WorkshopDiscoveryScreen';
 import { EventEaseProvider, useEventEase } from './store/EventEaseContext';
 
 const ScreenRouter: React.FC = () => {
-  const { route, workshops } = useEventEase();
+  const { route, workshops, currentUser, navigate } = useEventEase();
+
+  // ---- Role-based access control ----
+  // Maps each protected screen to the roles that may view it.
+  const PROTECTED: Partial<Record<string, string[]>> = {
+    'organizer-dashboard': ['organizer', 'admin'],
+    'create-workshop':     ['organizer', 'admin'],
+    'venue-checkin':       ['volunteer', 'committee', 'organizer', 'admin'],
+    'faculty-approval':    ['faculty', 'admin'],
+    'admin-console':       ['admin'],
+  };
+
+  const allowedRoles = PROTECTED[route.screen];
+  if (allowedRoles) {
+    const role = currentUser?.role;
+    if (!role) {
+      // Not logged in → show auth screen
+      return <AuthScreen />;
+    }
+    if (!allowedRoles.includes(role)) {
+      // Wrong role → redirect to this role's home (deferred to avoid render-phase setState)
+      const home =
+        role === 'organizer' ? 'organizer-dashboard' :
+        role === 'faculty'   ? 'faculty-approval'    :
+        role === 'volunteer' ? 'venue-checkin'        :
+        role === 'admin'     ? 'admin-console'        :
+                               'discovery';
+      setTimeout(() => navigate({ screen: home as import('./types/eventEase').ScreenId }), 0);
+      return null;
+    }
+  }
 
   const renderScreen = () => {
     switch (route.screen) {

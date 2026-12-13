@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "worker": "tsx watch src/worker.ts",
-    "build": "tsc",
+    "dev": "node_modules\\.bin\\tsx.cmd watch src/server.ts",
+    "worker": "node_modules\\.bin\\tsx.cmd watch src/worker.ts",
+    "build": "node_modules\\.bin\\tsc.cmd",
     "start": "node dist/server.js",
     "start:worker": "node dist/worker.js",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "lint": "tsc --noEmit"
+    "test": "node_modules\\.bin\\vitest.cmd run",
+    "test:watch": "node_modules\\.bin\\vitest.cmd",
+    "lint": "node_modules\\.bin\\tsc.cmd --noEmit"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

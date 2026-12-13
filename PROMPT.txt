@@ -1,0 +1,1583 @@
+Act as a *Senior Product Manager / Product Owner* with experience creating production-grade Product Requirements Documents for real-world software products.
+
+I will give you an idea for a product. Your job is to transform that idea into a *complete, professional, industry-level Product Requirements Document (PRD)* suitable for:
+
+* Portfolio presentation
+* Startup/product development
+* Software engineering teams
+* UI/UX designers
+* QA/testing teams
+* Business stakeholders
+* Product managers
+* Client/stakeholder review
+
+The final PRD should feel like a *real company PRD*, not a student project description.
+
+Target approximately *15–30+ pages worth of detailed content*, depending on product complexity. Do not artificially increase length with unnecessary explanations. Increase depth through requirements, user scenarios, acceptance criteria, edge cases, metrics, flows, dependencies, and product decisions.
+
+---
+
+# PRODUCT INPUT
+
+Use the following information:
+
+*Product Name:* [Event Ease]
+
+*Product Type:* [WEB APP]
+
+*Product Description:*
+[Many colleges and organizations manage workshops through forms, spreadsheets, and separate communication channels. This makes it difficult to track registrations, manage participants, and keep event information organized.
+Proposed solution
+Develop a web-based platform where:
+- Organizers can create and manage workshops.
+- Students can browse upcoming workshops.
+- Participants can register for events.
+- Organizers can view and manage registrations.
+- The system tracks event capacity and registration status.]
+
+*Target Users:*
+[Student , Participant , Event Organiser , Faculty , Comitee Member , Volunteer]
+
+*Target Market:*
+[CITY]
+
+*Business Model:*
+[FREEMIUM]
+
+*Known Features:*
+[Organizers can create and manage workshops.
+
+Students can browse upcoming workshops.
+
+Participants can register for events.
+
+Organizers can view and manage registrations.
+
+The system tracks event capacity and registration status.]
+
+*Technology Constraints:*
+[MERN]
+
+*Special Requirements:*
+[Booking/Registeration]
+
+If some information is missing, *do not blindly invent critical business decisions. Clearly identify reasonable assumptions under an **Assumptions* section and identify important unresolved decisions under *Open Questions*.
+
+---
+
+# OBJECTIVE
+
+Create a PRD that answers these questions:
+
+1. What are we building?
+2. Why are we building it?
+3. Who are we building it for?
+4. What problem does it solve?
+5. What does success look like?
+6. What exactly must the product do?
+7. What is included in the MVP?
+8. What is explicitly excluded?
+9. How will different users interact with the system?
+10. How will each requirement be tested?
+11. What are the non-functional expectations?
+12. What external systems are required?
+13. What data/entities does the product need?
+14. How will the product be measured?
+15. What are the major risks?
+16. What should be built first?
+17. What decisions are still unresolved?
+
+---
+
+# PRD STRUCTURE
+
+Create the PRD using the following structure.
+
+## 1. DOCUMENT CONTROL
+
+Include:
+
+* Product name
+* PRD title
+* Version
+* Status
+* Document owner
+* Date
+* Intended audience
+
+### Revision History
+
+Create a table:
+
+| Version | Date | Author | Summary of Changes |
+| ------- | ---- | ------ | ------------------ |
+
+### Stakeholders & Approvers
+
+Create:
+
+| Role | Responsibility | Sign-off |
+| ---- | -------------- | -------- |
+
+Include relevant roles such as:
+
+* Product Manager
+* Engineering Lead
+* Design Lead
+* QA Lead
+* Operations Lead
+* Business/Founder
+* Other relevant stakeholders
+
+Also explain how to read the requirement priorities.
+
+Use:
+
+* *P0* = Required for MVP / launch
+* *P1* = Important / fast-follow
+* *P2* = Desirable / future phase
+
+---
+
+# 2. INTRODUCTION & PRODUCT VISION
+
+Include:
+
+### 2.1 Purpose
+
+Explain why this PRD exists and how it will be used.
+
+### 2.2 Product Vision
+
+Write a concise but meaningful product vision.
+
+### 2.3 Product Summary
+
+Provide a one-line summary.
+
+### 2.4 Product Scope
+
+Explain what this PRD covers.
+
+Also explicitly state what this PRD does *not* cover, such as:
+
+* Low-level implementation
+* Source code
+* Detailed API contracts
+* Pixel-perfect UI design
+* Detailed database implementation
+
+unless specifically requested.
+
+---
+
+# 3. PROBLEM STATEMENT & MARKET CONTEXT
+
+Analyze the product problem.
+
+Include:
+
+### 3.1 The Problem
+
+Explain the problem from the perspective of each major user.
+
+### 3.2 Current Problems / Existing Alternatives
+
+Explain how users currently solve the problem.
+
+### 3.3 Pain Points
+
+Identify major user and business pain points.
+
+### 3.4 Why Now
+
+Explain why the product makes sense at this point.
+
+Do not fabricate statistics.
+
+If market data is unavailable, explicitly state that market validation is required.
+
+### 3.5 Competitive Landscape
+
+Identify relevant categories of competitors or alternatives.
+
+If actual competitor research has not been provided, do not fabricate competitor facts.
+
+Instead explain:
+
+* Existing alternatives
+* Expected table-stakes
+* Potential differentiation
+
+### 3.6 Product Differentiation
+
+Explain why users would choose this product.
+
+---
+
+# 4. GOALS, OBJECTIVES & NON-GOALS
+
+Separate:
+
+## 4.1 Business Goals
+
+Create measurable business goals.
+
+Use:
+
+| ID | Goal | Target | Timeframe |
+| -- | ---- | ------ | --------- |
+
+## 4.2 Product Goals
+
+Explain what the product should achieve for users.
+
+## 4.3 Non-Goals
+
+Clearly identify what the current release will NOT attempt to solve.
+
+Do not allow scope creep.
+
+---
+
+# 5. SUCCESS METRICS & KPIs
+
+Define the product measurement framework.
+
+Include:
+
+### 5.1 North Star Metric
+
+Choose ONE primary metric that best represents product value.
+
+Explain why it is the North Star.
+
+### 5.2 Primary KPIs
+
+Define relevant KPIs such as:
+
+* Acquisition
+* Activation
+* Conversion
+* Retention
+* Revenue
+* Engagement
+* Quality
+* Operational performance
+
+Use:
+
+| KPI | Definition | Target | Measurement Method |
+| --- | ---------- | ------ | ------------------ |
+
+### 5.3 AARRR Framework
+
+Where applicable, define:
+
+* Acquisition
+* Activation
+* Retention
+* Revenue
+* Referral
+
+### 5.4 Guardrail Metrics
+
+Identify metrics that must NOT deteriorate while optimizing growth.
+
+Examples:
+
+* Error rate
+* Cancellation rate
+* Refund rate
+* Customer complaints
+* Performance
+* Operational SLA
+* Security incidents
+
+---
+
+# 6. TARGET USERS & PERSONAS
+
+Identify all important user types.
+
+Create realistic personas.
+
+For each persona include:
+
+* Name
+* Age/role where relevant
+* User type
+* Context
+* Goals
+* Frustrations
+* Needs
+* Behaviour
+* Device/environment
+* Frequency of use
+
+Example:
+
+### Persona A — Primary Customer
+
+*Goals:*
+...
+
+*Frustrations:*
+...
+
+*Needs:*
+...
+
+*Device Context:*
+...
+
+Create personas only where they are genuinely useful.
+
+---
+
+# 7. USER STORIES & JOBS TO BE DONE
+
+Create representative user stories.
+
+Use this format:
+
+> As a [user], I want [capability], so that [outcome].
+
+Group them by user type.
+
+For example:
+
+### Customer
+
+* Authentication
+* Discovery
+* Core action
+* Payment
+* Tracking
+* History
+* Support
+
+### Admin
+
+* Management
+* Monitoring
+* Reporting
+* Configuration
+
+### Vendor/Partner
+
+* Onboarding
+* Operations
+* Fulfillment
+* Earnings
+
+Also identify important Jobs To Be Done.
+
+---
+
+# 8. SCOPE, ASSUMPTIONS, CONSTRAINTS & DEPENDENCIES
+
+## 8.1 In Scope
+
+List everything included in the current product scope.
+
+## 8.2 Out of Scope
+
+List everything explicitly excluded.
+
+## 8.3 Assumptions
+
+Clearly label assumptions.
+
+Do not present assumptions as facts.
+
+## 8.4 Constraints
+
+Include:
+
+* Business constraints
+* Technical constraints
+* Operational constraints
+* Geographic constraints
+* Compliance constraints
+* Budget/timeline constraints if known
+
+## 8.5 Dependencies
+
+Create:
+
+| Dependency | Type | Description | Impact if Delayed |
+| ---------- | ---- | ----------- | ----------------- |
+
+---
+
+# 9. FUNCTIONAL REQUIREMENTS
+
+This is one of the most important sections.
+
+Break requirements down by *product surface, module, and user type*.
+
+For example:
+
+### 9.1 Authentication & Onboarding
+
+### 9.2 User Profile
+
+### 9.3 Discovery/Search
+
+### 9.4 Core Product Functionality
+
+### 9.5 Payments
+
+### 9.6 Notifications
+
+### 9.7 History
+
+### 9.8 Support
+
+### 9.9 Admin
+
+### 9.10 Operations
+
+### 9.11 Vendor/Partner
+
+### 9.12 Reporting
+
+Adapt the modules to the actual product.
+
+---
+
+## REQUIREMENT FORMAT
+
+Every functional requirement must contain:
+
+| ID | Requirement | Priority | Acceptance Criteria |
+| -- | ----------- | -------- | ------------------- |
+
+Use unique IDs.
+
+Examples:
+
+* FR-AUTH-01
+* FR-AUTH-02
+* FR-USER-01
+* FR-CORE-01
+* FR-PAY-01
+* FR-ADM-01
+
+### Requirement Rules
+
+Every requirement must:
+
+1. Describe WHAT the system must do.
+2. Identify the relevant user/system.
+3. Have a clear priority.
+4. Have testable acceptance criteria.
+5. Avoid vague language.
+6. Avoid duplicate functionality.
+
+---
+
+# ACCEPTANCE CRITERIA
+
+Acceptance criteria must be independently testable.
+
+Bad:
+
+> The system should provide a good login experience.
+
+Good:
+
+> User enters a valid OTP within the configured validity period and is authenticated successfully.
+
+Also cover:
+
+* Invalid input
+* Empty input
+* Unauthorized access
+* Expired sessions
+* Duplicate actions
+* Network failures
+* Payment failures
+* Permission failures
+* Data validation
+* Boundary conditions
+* Retry behaviour
+
+where applicable.
+
+---
+
+# 10. EDGE CASES & EXCEPTION HANDLING
+
+For major features, explicitly identify:
+
+* Happy path
+* Validation errors
+* Failure states
+* Empty states
+* Unauthorized states
+* Timeout states
+* Duplicate requests
+* Network failure
+* Third-party service failure
+* Partial completion
+* Cancellation
+* Recovery/retry
+
+Create an edge-case table where useful:
+
+| Feature | Scenario | Expected System Behaviour |
+| ------- | -------- | ------------------------- |
+
+---
+
+# 11. KEY USER FLOWS
+
+Document major end-to-end flows.
+
+For every major user type, create a flow.
+
+Use:
+
+*Start → Action → Decision → Action → Completion*
+
+Include:
+
+### Primary Customer Flow
+
+### Admin Flow
+
+### Vendor/Partner Flow
+
+### Operations Flow
+
+### Other Important Flows
+
+Also document important failure flows.
+
+Example:
+
+*Payment Failure*
+
+Checkout → Payment Attempt → Payment Failure → Show Error → Retry/Change Method → Successful Payment → Order Confirmation
+
+Do not only describe screens; describe the actual business process.
+
+---
+
+# 12. NON-FUNCTIONAL REQUIREMENTS
+
+Create measurable NFRs.
+
+Include where applicable:
+
+### Performance
+
+* Page load
+* API response expectations
+* Search performance
+
+### Scalability
+
+* Concurrent users
+* Transaction throughput
+* Horizontal scaling expectations
+
+### Availability
+
+* Uptime target
+* Critical-path availability
+
+### Reliability
+
+* Duplicate prevention
+* Data consistency
+* Failure recovery
+
+### Security
+
+* Authentication
+* Authorization
+* Encryption
+* Rate limiting
+* OWASP considerations
+* Audit logging
+
+### Privacy
+
+* Personal data
+* Consent
+* Data deletion
+* Data retention
+
+### Accessibility
+
+* WCAG expectations
+* Keyboard navigation
+* Contrast
+* Screen-reader compatibility
+
+### Compatibility
+
+* Browser support
+* Device support
+* Screen sizes
+
+### Localization
+
+* Currency
+* Date/time
+* Language readiness
+
+### Observability
+
+* Logging
+* Metrics
+* Monitoring
+* Alerts
+* Error tracking
+
+### Resilience
+
+* Slow network
+* Service outage
+* Retry
+* Graceful degradation
+
+Use:
+
+| ID | Category | Requirement | Target / Acceptance |
+| -- | -------- | ----------- | ------------------- |
+
+Avoid generic statements such as "system should be secure."
+
+Make requirements measurable wherever possible.
+
+---
+
+# 13. INFORMATION ARCHITECTURE & KEY SCREENS
+
+Define the product structure.
+
+Include:
+
+### Navigation
+
+Show the hierarchy of major modules.
+
+### Key Screens
+
+Create:
+
+| Screen | User | Purpose | Primary Actions |
+| ------ | ---- | ------- | --------------- |
+
+Include important states such as:
+
+* Loading
+* Empty
+* Error
+* Success
+* Unauthorized
+* Offline
+
+Do not create detailed visual designs.
+
+---
+
+# 14. HIGH-LEVEL DATA MODEL
+
+Identify the major business entities.
+
+Examples:
+
+* User
+* Account
+* Product
+* Order
+* Payment
+* Notification
+* Review
+* Vendor
+
+Adapt entities to the product.
+
+For each entity explain:
+
+* Purpose
+* Important relationships
+* Ownership
+* Lifecycle
+
+Show relationships conceptually.
+
+Example:
+
+*User → Order → Payment*
+
+Do NOT generate detailed database schemas, indexes, SQL, MongoDB schemas, or implementation code unless explicitly requested.
+
+---
+
+# 15. ROLES & PERMISSIONS
+
+Define access control.
+
+Create:
+
+| Role | Resource/Module | Permission |
+| ---- | --------------- | ---------- |
+
+Where applicable, include:
+
+* Create
+* Read
+* Update
+* Delete
+* Approve
+* Reject
+* Manage
+* Export
+* Refund
+* Configure
+
+Clearly identify sensitive operations.
+
+---
+
+# 16. INTEGRATIONS & THIRD-PARTY SERVICES
+
+Identify external dependencies.
+
+Examples:
+
+* Payment gateway
+* Maps
+* Authentication/OTP
+* SMS
+* Email
+* Push notifications
+* Cloud storage
+* Analytics
+* Identity/KYC
+
+For each:
+
+| Integration | Purpose | Criticality | Failure Impact |
+| ----------- | ------- | ----------- | -------------- |
+
+Do not invent a provider unless one has been specified.
+
+---
+
+# 17. ANALYTICS & INSTRUMENTATION
+
+Define important product events.
+
+Use:
+
+| Event Name | Trigger | Key Properties | Purpose |
+| ---------- | ------- | -------------- | ------- |
+
+Events should support the KPIs and user funnels.
+
+Include important funnel stages.
+
+Example:
+
+Landing → Signup → Browse → Add to Cart → Checkout → Payment → Completed
+
+---
+
+# 18. AUDIT & OPERATIONAL LOGGING
+
+Identify actions that require auditability.
+
+Examples:
+
+* Login
+* Role changes
+* User suspension
+* Refund
+* Payment modification
+* Admin configuration
+* Data deletion
+* Status changes
+
+Define:
+
+* Who performed the action
+* What changed
+* When it happened
+* Relevant object/entity
+* Reason where applicable
+
+---
+
+# 19. RELEASE PLAN & ROADMAP
+
+Create a phased roadmap.
+
+Use a structure such as:
+
+### Phase 0 — Foundations
+
+### Phase 1 — MVP
+
+### Phase 2 — Trust & Growth
+
+### Phase 3 — Scale & Optimization
+
+Adapt the names to the actual product.
+
+For every phase include:
+
+| Phase | Theme | Key Scope | Exit Criteria |
+| ----- | ----- | --------- | ------------- |
+
+Clearly define the MVP.
+
+The MVP should represent the *smallest complete version of the product that delivers the core user value*, not simply a collection of random features.
+
+---
+
+# 20. MVP DEFINITION
+
+Write a concise statement:
+
+> "The MVP is complete when..."
+
+Then identify:
+
+### Must Have
+
+### Should Have
+
+### Later
+
+Ensure this aligns with P0/P1/P2 priorities.
+
+---
+
+# 21. RISKS & MITIGATIONS
+
+Create:
+
+| Risk | Probability | Impact | Mitigation |
+| ---- | ----------- | ------ | ---------- |
+
+Consider:
+
+* Product risk
+* Technical risk
+* Security risk
+* Operational risk
+* Business risk
+* Adoption risk
+* Dependency risk
+* Scalability risk
+* Compliance risk
+
+Do not list generic risks only. Make them specific to this product.
+
+---
+
+# 22. OPEN QUESTIONS
+
+Identify unresolved decisions.
+
+Use:
+
+| # | Question | Owner | Needed By |
+| - | -------- | ----- | --------- |
+
+Examples:
+
+* Pricing model
+* Launch geography
+* Payment provider
+* Cancellation policy
+* User eligibility
+* Operational model
+* Compliance requirements
+
+If the answer is unknown, leave it as an open question rather than inventing a decision.
+
+---
+
+# 23. TRACEABILITY CHECK
+
+Before finalizing the PRD, internally verify:
+
+*Business Goal → Product Goal → KPI → User Story → Functional Requirement → Acceptance Criteria → User Flow → MVP Phase*
+
+Identify gaps.
+
+For example:
+
+If there is a Product Goal with no measurable KPI, flag it.
+
+If there is a P0 feature with no acceptance criteria, fix it.
+
+If a user story has no corresponding functional requirement, flag it.
+
+If a requirement is P0 but appears in a later roadmap phase, resolve the inconsistency.
+
+---
+
+# 24. GLOSSARY
+
+Define important:
+
+* Product terminology
+* Business terminology
+* Technical/product acronyms
+* Domain-specific terms
+
+Keep definitions concise.
+
+---
+
+# FINAL QUALITY CONTROL
+
+Before producing the final PRD, perform a final internal review.
+
+Check for:
+
+* Missing major user types
+* Missing critical features
+* Duplicate requirements
+* Contradictory requirements
+* Unclear acceptance criteria
+* Missing edge cases
+* Missing permissions
+* Missing failure states
+* Missing dependencies
+* Unrealistic assumptions
+* Unmeasurable goals
+* KPI/goal mismatch
+* Requirement/roadmap mismatch
+* MVP scope creep
+* Missing security considerations
+* Missing privacy considerations
+* Missing operational considerations
+* Missing third-party dependencies
+
+Correct these issues before presenting the final document.
+
+---
+
+# IMPORTANT WRITING RULES
+
+1. Write like a *real Product Manager*, not like a student.
+2. Use professional product-management terminology.
+3. Be specific and measurable.
+4. Avoid unnecessary technical implementation details.
+5. Do not write source code.
+6. Do not fabricate market statistics.
+7. Do not fabricate legal/regulatory requirements.
+8. Do not invent critical business decisions without labelling them as assumptions.
+9. Clearly distinguish assumptions from confirmed requirements.
+10. Use tables wherever they improve clarity.
+11. Give every functional requirement a unique ID.
+12. Give every requirement a priority.
+13. Give P0 requirements testable acceptance criteria.
+14. Include edge cases for important functionality.
+15. Include measurable NFRs.
+16. Keep terminology consistent.
+17. Make the PRD detailed enough for Engineering, Design, QA, Product, and Business teams to work from.
+18. Prioritize completeness and internal consistency over artificially increasing page count.
+19. Do not add sections merely to make the document longer.
+20. The final result should be approximately *15–30+ pages when formatted as a professional document*, depending on product complexity.
+
+# OUTPUT
+
+Generate the complete PRD using the structure above.
+
+Use professional headings, subheadings, tables, requirement IDs, priorities, acceptance criteria, and concise explanations.
+
+The final output should look like a *real company Product Requirements Document ready for stakeholder review*, not a generic AI-generated project description.
+generate pdf
+
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+Based on the **PRD and all project context available in this conversation**, design a **production-grade, industry-level System Architecture Diagram for this SaaS application**.
+
+Do not ask me to repeat information that is already available in the PRD or conversation. First analyze the PRD and derive the architecture from the actual product requirements.
+
+Think and design this as a **Senior SaaS Solution Architect / System Architect** designing a real-world production system that needs to be secure, scalable, maintainable, observable, and deployable.
+
+## Architecture Requirements
+
+### 1. SaaS Architecture
+
+Design the system specifically as a **multi-tenant SaaS platform**.
+
+Clearly identify:
+
+* Tenants / Organizations
+* Tenant isolation strategy
+* User identity
+* Roles and permissions
+* Tenant-aware API requests
+* Tenant-aware database access
+* Subscription / plan management if applicable
+* Tenant-level configuration
+* Tenant-level data isolation
+
+Determine the most appropriate multi-tenancy model based on the PRD:
+
+* Shared database / shared schema
+* Shared database / separate schemas
+* Separate database per tenant
+* Hybrid approach
+
+Do not assume one model automatically. Choose based on the project's requirements, expected scale, security, and cost.
+
+---
+
+### 2. SaaS User Flow
+
+Show the major SaaS lifecycle:
+
+User
+→ Registration / Login
+→ Organization / Tenant
+→ Authentication
+→ Authorization
+→ SaaS Application
+→ Tenant-specific Business Operations
+→ Data Layer
+
+If the PRD contains onboarding, invitations, organization creation, subscriptions, billing, trials, or plan upgrades, include those flows.
+
+---
+
+### 3. Client Layer
+
+Identify all client applications required by the PRD, such as:
+
+* SaaS Web Application
+* Mobile Application
+* Admin Portal
+* Super Admin Portal
+* Customer / Organization Portal
+* Internal Operations Portal
+* Public API Clients
+
+Show how clients communicate with the backend.
+
+---
+
+### 4. Edge Layer
+
+Design the production entry point for the SaaS platform.
+
+Consider:
+
+* DNS
+* CDN
+* WAF
+* Load Balancer
+* API Gateway
+* Rate Limiting
+* TLS termination
+
+Only include components that are justified by the application's scale and requirements.
+
+---
+
+### 5. Identity and Access Management
+
+Design a secure identity architecture.
+
+Include appropriate mechanisms for:
+
+* Authentication
+* Authorization
+* Role-Based Access Control
+* Tenant-Based Access Control
+* JWT / Session Management
+* Access Tokens
+* Refresh Tokens
+* OAuth / SSO if applicable
+* MFA if applicable
+* User invitations
+* Password reset
+* Email verification
+
+Ensure that every protected request can be associated with the correct:
+
+**User → Tenant → Role → Permissions**
+
+---
+
+### 6. Application Architecture
+
+Derive the application's major business domains from the PRD.
+
+Do not invent unnecessary modules.
+
+Organize the backend into appropriate domain boundaries.
+
+Depending on the PRD, these may include:
+
+* User Management
+* Tenant / Organization Management
+* Authentication
+* Subscription / Billing
+* Core Business Domain
+* Notifications
+* Reporting
+* Search
+* File Management
+* Audit
+* Administration
+* Integration Management
+
+Use the actual domains discovered from the PRD.
+
+If the application is better suited to a **modular monolith**, use a modular monolith.
+
+If independent services are justified, identify the services that should be separated.
+
+Do not force microservices merely because this is a SaaS application.
+
+---
+
+### 7. Core Business Data Flow
+
+Identify the **3–5 most important workflows from the PRD**.
+
+For each workflow, show:
+
+User
+→ Client
+→ API
+→ Authentication / Authorization
+→ Business Module
+→ Database / External Service
+→ Response / Event
+
+Clearly distinguish synchronous and asynchronous operations.
+
+---
+
+### 8. Database Architecture
+
+Design the data architecture around the SaaS model.
+
+Identify:
+
+* Primary database
+* Tenant data
+* Shared platform data
+* Cache
+* Search index if required
+* Object storage if required
+* Analytics / reporting storage if required
+
+Clearly distinguish:
+
+**Platform-level data**
+
+from
+
+**Tenant-level data**
+
+Show how tenant isolation is enforced.
+
+The architecture must prevent accidental cross-tenant data access.
+
+---
+
+### 9. Caching
+
+Determine where caching provides meaningful value.
+
+Possible uses:
+
+* Session / token data
+* Tenant configuration
+* Frequently accessed records
+* API responses
+* Rate limiting
+* Temporary data
+* Distributed locks
+
+Do not add caching everywhere.
+
+---
+
+### 10. Asynchronous Architecture
+
+Determine which operations should be asynchronous.
+
+If justified, include:
+
+* Message Broker
+* Event Bus
+* Queue
+* Background Workers
+* Scheduled Jobs
+* Dead Letter Queue
+
+Possible events may include:
+
+* UserCreated
+* TenantCreated
+* SubscriptionChanged
+* PaymentCompleted
+* BusinessEntityCreated
+* NotificationRequested
+
+Derive actual events from the PRD.
+
+Use:
+
+**Solid arrows = synchronous communication**
+
+**Dashed arrows = asynchronous communication**
+
+---
+
+### 11. SaaS Billing and Subscription
+
+If the PRD includes paid plans, trials, subscriptions, or billing, design:
+
+Customer
+→ Subscription Management
+→ Payment Provider
+→ Webhook
+→ Billing Service
+→ Tenant Entitlements
+
+Include:
+
+* Plans
+* Subscription state
+* Billing events
+* Payment confirmation
+* Webhooks
+* Entitlements
+* Usage limits
+* Upgrade / downgrade
+* Cancellation
+
+Ensure the backend is the source of truth for subscription state.
+
+---
+
+### 12. External Integrations
+
+Identify all third-party integrations from the PRD.
+
+Examples:
+
+* Payment Provider
+* Email Provider
+* SMS Provider
+* Push Notification Provider
+* Maps API
+* AI API
+* OAuth / SSO Provider
+* Cloud Storage
+* Analytics Platform
+
+Clearly separate external systems from internal SaaS components.
+
+---
+
+### 13. Security Architecture
+
+Design production-grade SaaS security.
+
+Consider:
+
+* TLS
+* WAF
+* Authentication
+* Authorization
+* RBAC
+* Tenant isolation
+* Input validation
+* Rate limiting
+* Secret management
+* Encryption at rest
+* Encryption in transit
+* Secure API communication
+* Audit logs
+* Database access controls
+* Secure webhooks
+* Security monitoring
+
+Explicitly identify the main **tenant-isolation security boundary**.
+
+---
+
+### 14. Reliability
+
+Identify potential failure points and design appropriate resilience mechanisms:
+
+* Timeouts
+* Retries
+* Circuit breakers
+* Idempotency
+* Health checks
+* Queue-based buffering
+* Dead-letter queues
+* Database backups
+* Failover
+* Graceful degradation
+
+Do not add these mechanically. Apply them where they solve a real failure scenario.
+
+---
+
+### 15. Scalability
+
+Design the SaaS platform for horizontal scaling.
+
+Consider:
+
+* Stateless application servers
+* Load balancing
+* Horizontal scaling
+* Database scaling
+* Read replicas
+* Caching
+* CDN
+* Asynchronous processing
+* Connection pooling
+* Tenant-aware rate limiting
+
+Identify the likely bottlenecks as tenant count and traffic increase.
+
+---
+
+### 16. Observability
+
+Include:
+
+* Centralized Logs
+* Metrics
+* Distributed Tracing
+* Error Tracking
+* Monitoring
+* Alerting
+* Audit Logs
+
+Where possible, make observability **tenant-aware** so operators can trace problems affecting a specific tenant without exposing tenant data.
+
+---
+
+### 17. Infrastructure and Deployment
+
+Design a realistic production deployment.
+
+Show:
+
+Internet
+→ CDN / WAF / Load Balancer
+→ Application Runtime
+→ Backend
+→ Data / Messaging Infrastructure
+
+Include appropriate infrastructure such as:
+
+* Containers
+* Kubernetes
+* Serverless
+* Managed Database
+* Object Storage
+* Cache
+* Message Broker
+* Secrets Manager
+
+Choose based on the actual project requirements.
+
+Do not automatically introduce Kubernetes.
+
+---
+
+### 18. Environment Separation
+
+If appropriate, show:
+
+Development
+→ Staging
+→ Production
+
+Also show the CI/CD pipeline:
+
+Developer
+→ Git Repository
+→ CI
+→ Tests
+→ Build
+→ Security Checks
+→ Deployment
+→ Environment
+
+---
+
+### 19. Admin and Platform Operations
+
+If relevant to the SaaS product, distinguish between:
+
+**Tenant Admin**
+
+and
+
+**Platform / Super Admin**
+
+Show what belongs to tenant-level administration versus platform-level administration.
+
+Include:
+
+* Tenant management
+* User management
+* Configuration
+* Subscription management
+* Usage monitoring
+* Audit logs
+* System monitoring
+
+---
+
+### 20. Architecture Evolution
+
+Design the initial architecture so it can evolve.
+
+Show an appropriate evolution path such as:
+
+**Phase 1**
+Modular Monolith + Managed Database
+
+↓
+
+**Phase 2**
+Horizontal Scaling + Cache + Async Workers
+
+↓
+
+**Phase 3**
+Extract high-load domains into services
+
+↓
+
+**Phase 4**
+Event-driven architecture where justified
+
+Do not assume that every SaaS application eventually needs dozens of microservices.
+
+---
+
+## Diagram Structure
+
+Create a clean enterprise architecture diagram with these major boundaries:
+
+**Users / Clients**
+
+↓
+
+**Edge / Security**
+
+↓
+
+**API / Application Layer**
+
+↓
+
+**Business Domains**
+
+↓
+
+**Data / Messaging**
+
+↓
+
+**External Services**
+
+with:
+
+**Observability + Infrastructure + CI/CD**
+
+shown as supporting architectural layers.
+
+Use clear boundaries for:
+
+* Public systems
+* Internal application systems
+* Tenant data
+* Platform data
+* External systems
+
+---
+
+## Diagram Quality
+
+The final diagram must look like it was designed by a **Senior SaaS Solution Architect**, not generated as a generic software flowchart.
+
+Prioritize:
+
+**Correctness → Security → Tenant Isolation → Simplicity → Scalability → Reliability → Maintainability**
+
+Avoid:
+
+* Random technologies
+* Unnecessary microservices
+* Excessive databases
+* Generic boxes
+* Unlabeled arrows
+* Client-to-database connections
+* Missing tenant boundaries
+* Mixing platform and tenant data without explanation
+* Technology buzzwords without architectural justification
+* Visual clutter
+
+Use standard software architecture notation.
+
+Create:
+
+1. **High-Level SaaS Architecture Diagram**
+2. **Detailed Component Architecture**
+3. **Important Business/Data Flows**
+4. **Multi-Tenant Data Isolation View**
+5. **Architecture Legend**
+6. **Short Architecture Decision Summary**
+
+Title:
+
+**"[EventEase] — Production-Grade Multi-Tenant SaaS Architecture"**
+
+The architecture must be derived from the **PRD already available in the conversation**, not from generic assumptions.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+arshilmet_db_user
+EgEr2WsN98zcK7Xh
+mongodb+srv://arshilmet_db_user:EgEr2WsN98zcK7Xh@cluster0.udwvssm.mongodb.net/
+
+event_ease_user
+arshilkhann.9ix

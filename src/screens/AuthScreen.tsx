@@ -5,6 +5,7 @@ import { useEventEase } from '../store/EventEaseContext';
 export const AuthScreen: React.FC = () => {
   const {
     users,
+    currentUser,
     navigate,
     signInWithEmail,
     signInAsDemoPersona,
@@ -23,23 +24,28 @@ export const AuthScreen: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [verifySent, setVerifySent] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSignIn = (e: React.FormEvent) => {
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    const res = signInWithEmail(email, password);
+    setLoading(true);
+    const res = await signInWithEmail(email, password);
+    setLoading(false);
     if (!res.ok) setErrorMsg(res.message);
   };
 
-  const handleSignUp = (e: React.FormEvent) => {
+  const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    const res = signUpAccount({
+    setLoading(true);
+    const res = await signUpAccount({
       name: signupName,
       email: signupEmail,
       password: signupPassword,
       roleIntent: signupRole,
     });
+    setLoading(false);
     if (!res.ok) {
       setErrorMsg(res.message);
     } else {
@@ -146,9 +152,10 @@ export const AuthScreen: React.FC = () => {
               </label>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded bg-light-primary text-light-on-primary text-center hover:bg-light-primary-container transition-colors font-label text-[14px] font-semibold"
+                disabled={loading}
+                className="w-full py-2.5 rounded bg-light-primary text-light-on-primary text-center hover:bg-light-primary-container transition-colors font-label text-[14px] font-semibold disabled:opacity-60"
               >
-                Sign In to Event Ease
+                {loading ? 'Signing in…' : 'Sign In to Event Ease'}
               </button>
             </form>
           )}
@@ -214,9 +221,10 @@ export const AuthScreen: React.FC = () => {
               </label>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-tertiary transition-colors font-label text-[14px] font-semibold"
+                disabled={loading}
+                className="w-full py-2.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-tertiary transition-colors font-label text-[14px] font-semibold disabled:opacity-60"
               >
-                Send Verification Email
+                {loading ? 'Creating account…' : 'Send Verification Email'}
               </button>
               {verifySent && (
                 <div className="p-3 rounded bg-success-container text-on-success-container font-body text-[12px] flex items-center justify-between gap-2">
@@ -225,7 +233,12 @@ export const AuthScreen: React.FC = () => {
                     type="button"
                     onClick={() => {
                       verifyCurrentUserEmail();
-                      navigate({ screen: 'discovery' });
+                      // Navigate to the role-appropriate screen
+                      if (currentUser?.role === 'organizer') {
+                        navigate({ screen: 'organizer-dashboard' });
+                      } else {
+                        navigate({ screen: 'discovery' });
+                      }
                     }}
                     className="underline font-semibold shrink-0"
                   >
@@ -283,21 +296,7 @@ export const AuthScreen: React.FC = () => {
               <button
                 key={u.id}
                 type="button"
-                onClick={() => {
-                  signInAsDemoPersona(u.id);
-                  navigate({
-                    screen:
-                      u.role === 'organizer'
-                        ? 'organizer-dashboard'
-                        : u.role === 'faculty'
-                          ? 'faculty-approval'
-                          : u.role === 'volunteer'
-                            ? 'venue-checkin'
-                            : u.role === 'admin'
-                              ? 'admin-console'
-                              : 'discovery',
-                  });
-                }}
+                onClick={() => signInAsDemoPersona(u.id)}
                 className="text-left px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary transition-colors"
               >
                 <p className="font-title text-[12px] font-semibold text-light-on-surface truncate">

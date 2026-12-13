@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { api } from '../utils/api';
 import {
   DEMO_USERS,
   INITIAL_AUDIT_LOGS,
@@ -63,14 +64,14 @@ interface EventEaseContextValue {
   showToast: (msg: string) => void;
 
   // Auth actions
-  signInWithEmail: (email: string, password: string) => ActionResult;
+  signInWithEmail: (email: string, password: string) => Promise<ActionResult>;
   signInAsDemoPersona: (userId: string) => void;
   signUpAccount: (payload: {
     name: string;
     email: string;
     password: string;
     roleIntent: 'student' | 'organizer';
-  }) => ActionResult;
+  }) => Promise<ActionResult>;
   verifyCurrentUserEmail: () => void;
   signOut: () => void;
 
@@ -311,21 +312,52 @@ export const EventEaseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     ]);
   };
 
-  const signInWithEmail = (email: string, password: string): ActionResult => {
+  const signInWithEmail = async (email: string, password: string): Promise<ActionResult> => {
     const normalized = email.trim().toLowerCase();
     if (!normalized || !password) {
       return { ok: false, message: 'Enter both email and password.' };
     }
+
+    // --- Try backend first ---
+    const result = await api.post<{ user: User; organization: unknown; accessToken: string }>(
+      '/auth/login',
+      { email: normalized, password }
+    );
+
+    if (result.ok) {
+      const backendUser = result.data.user;
+      // Merge returned user into local list so the UI sees it immediately
+      setUsers((prev) => {
+        const idx = prev.findIndex((u) => u.email === backendUser.email);
+        if (idx >= 0) {
+          const copy = [...prev];
+          copy[idx] = { ...copy[idx], ...backendUser };
+          return copy;
+        }
+        return [...prev, backendUser];
+      });
+      setCurrentUserId(backendUser.id);
+      appendAudit(backendUser.email, backendUser.role, 'user_logged_in', backendUser.id, `Session created for ${backendUser.name}`);
+      const dest = route.redirectAfterAuth ?? (
+        backendUser.role === 'organizer' ? { screen: 'organizer-dashboard' as const } :
+        backendUser.role === 'faculty'   ? { screen: 'faculty-approval'   as const } :
+        backendUser.role === 'volunteer' ? { screen: 'venue-checkin'      as const } :
+        backendUser.role === 'admin'     ? { screen: 'admin-console'      as const } :
+                                           { screen: 'discovery'          as const }
+      );
+      navigate(dest);
+      showToast(`Signed in as ${backendUser.name}`);
+      return { ok: true, message: 'Signed in' };
+    }
+
+    // --- Backend unreachable – fall back to local demo users ---
     if ((failedAttempts[normalized] || 0) >= 5) {
-      return {
-        ok: false,
-        message: 'Account temporarily locked for 15 minutes after 5 failed attempts.',
-      };
+      return { ok: false, message: 'Account temporarily locked for 15 minutes after 5 failed attempts.' };
     }
     const found = users.find((u) => u.email.toLowerCase() === normalized);
     if (!found || password.length < 4) {
       setFailedAttempts((prev) => ({ ...prev, [normalized]: (prev[normalized] || 0) + 1 }));
-      return { ok: false, message: 'Invalid email or password. Please check and try again.' };
+      return { ok: false, message: result.message || 'Invalid email or password. Please check and try again.' };
     }
     if (found.status === 'Suspended') {
       return { ok: false, message: 'This account has been suspended by platform administration.' };
@@ -356,17 +388,29 @@ export const EventEaseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setCurrentUserId(found.id);
     appendAudit(found.email, found.role, 'user_logged_in', found.id, `Switched active workspace to ${found.name} (${found.role})`);
     showToast(`Signed in as ${found.name} (${found.role})`);
+    // Always go to the role's home screen
     if (route.redirectAfterAuth) {
       navigate(route.redirectAfterAuth);
+    } else if (found.role === 'organizer') {
+      navigate({ screen: 'organizer-dashboard' });
+    } else if (found.role === 'faculty') {
+      navigate({ screen: 'faculty-approval' });
+    } else if (found.role === 'volunteer') {
+      navigate({ screen: 'venue-checkin' });
+    } else if (found.role === 'admin') {
+      navigate({ screen: 'admin-console' });
+    } else {
+      navigate({ screen: 'discovery' });
     }
   };
 
-  const signUpAccount: EventEaseContextValue['signUpAccount'] = ({
+  const signUpAccount: EventEaseContextValue['signUpAccount'] = async ({
     name,
     email,
     password,
     roleIntent,
   }) => {
+    // --- Client-side validation first ---
     if (!name.trim() || name.trim().length < 2) {
       return { ok: false, message: 'Full name must be at least 2 characters.' };
     }
@@ -374,46 +418,42 @@ export const EventEaseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       return { ok: false, message: 'Enter a valid email address.' };
     }
     if (password.length < 8 || !/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) {
-      return {
-        ok: false,
-        message: 'Password must be at least 8 characters and include a letter and a digit.',
-      };
+      return { ok: false, message: 'Password must be at least 8 characters and include a letter and a digit.' };
     }
-    if (users.some((u) => u.email.toLowerCase() === email.trim().toLowerCase())) {
-      return {
-        ok: false,
-        message: 'If this email is already registered, please use Sign In or Reset Password.',
-      };
+
+    // --- Call backend to save user in MongoDB ---
+    const result = await api.post<{ user: User; verificationToken?: string }>(
+      '/auth/register',
+      {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+        roleIntent,
+        institutionName: email.includes('campus.edu')
+          ? 'Bengaluru Institute of Technology'
+          : 'External Participant',
+      }
+    );
+
+    if (!result.ok) {
+      // Account-exists gets a user-friendly message
+      if (result.code === 'ACCOUNT_EXISTS' || (result.message ?? '').toLowerCase().includes('already')) {
+        return { ok: false, message: 'If this email is already registered, please use Sign In or Reset Password.' };
+      }
+      return { ok: false, message: result.message };
     }
-    const initials = name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((s) => s[0].toUpperCase())
-      .join('');
-    const newUser: User = {
-      id: `user_${Date.now()}`,
-      name: name.trim(),
-      initials,
-      email: email.trim().toLowerCase(),
-      verified: false,
-      role: roleIntent,
-      institutionId: email.includes('campus.edu') ? 'inst_bit' : undefined,
-      institutionName: email.includes('campus.edu')
-        ? 'Bengaluru Institute of Technology'
-        : 'External Participant',
-      courseYear: roleIntent === 'organizer' ? 'Club Coordinator' : 'Participant',
-      phone: '',
-      remindersEnabled: true,
-      status: 'Active',
-    };
-    setUsers((prev) => [...prev, newUser]);
-    setCurrentUserId(newUser.id);
-    appendAudit(newUser.email, newUser.role, 'user_signed_up', newUser.id, `Created unverified ${roleIntent} account`);
-    return {
-      ok: true,
-      message: 'Verification link sent! Check your inbox (valid 24 hours).',
-    };
+
+    const backendUser = result.data.user;
+
+    // --- Merge into local state so the UI is immediately usable ---
+    setUsers((prev) => {
+      const exists = prev.some((u) => u.email === backendUser.email);
+      return exists ? prev : [...prev, backendUser];
+    });
+    setCurrentUserId(backendUser.id);
+    appendAudit(backendUser.email, backendUser.role, 'user_signed_up', backendUser.id, `Created unverified ${roleIntent} account`);
+
+    return { ok: true, message: 'Verification link sent! Check your inbox (valid 24 hours).' };
   };
 
   const verifyCurrentUserEmail = () => {
@@ -429,6 +469,8 @@ export const EventEaseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     if (currentUser) {
       appendAudit(currentUser.email, currentUser.role, 'user_logged_out', currentUser.id, 'Session invalidated');
     }
+    // Clear server-side session cookie (non-blocking)
+    api.post('/auth/logout').catch(() => {});
     setCurrentUserId(null);
     navigate({ screen: 'auth' });
     showToast('Signed out');
